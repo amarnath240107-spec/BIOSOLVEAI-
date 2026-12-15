@@ -205,7 +205,8 @@ class Handler(BaseHTTPRequestHandler):
    self.send({'error':'Not found'},404)
   except sqlite3.IntegrityError:self.send({'error':'Duplicate account or invalid record'},400)
   except Exception as e:self.send({'error':str(e)},400)
-   if __name__ == '__main__':
+if __name__ == '__main__':
+    import os
     init()
     port = int(os.environ.get("PORT", 8000))
     print(f"BioSolve AI running on port {port}", flush=True)
