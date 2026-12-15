@@ -1,0 +1,41 @@
+"""Distinct curated literature for synthetic answers, in seed order. Not uploaded proof."""
+P='https://pubmed.ncbi.nlm.nih.gov/'
+M='https://www.mdpi.com/'
+S='https://www.sciencedirect.com/science/article/pii/'
+C='https://pmc.ncbi.nlm.nih.gov/articles/'
+# (publication URL, title, relevance, reasoning, limitations)
+PAPERS={
+'MRI':[
+(P+'18381247/','MRI denoising using non-local means (2008)','Evaluates NLM adapted to MR magnitude noise.','Patch-based averaging exploits repeated image structures.','Filter parameters and noise distribution matter.'),
+(P+'16238054/','Salt-and-Pepper noise removal by median-type noise detectors and detail-preserving regularization (2005)','Studies detection and removal of impulse noise.','Median-type detection can identify extreme pixels.','General image study, not MRI-specific; applies only to impulse noise.'),
+(P+'20027588/','Adaptive non-local means denoising of MR images with spatially varying noise levels (2010)','Tests locally adjusted NLM on real and simulated MRI.','Local noise estimates can guide denoising strength.','Does not establish edge preservation for every image.'),
+(P+'18982603/','Rician noise removal by non-Local Means filtering for low signal-to-noise ratio MRI: applications to DT-MRI (2008)','Investigates NLM for Rician noise in diffusion MRI.','Noise-aware patch averaging is relevant to magnitude MRI.','Results are specific to the studied MRI conditions.'),
+(S+'S1051200409002140','An efficient median filter based method for removing random-valued impulse noise (2010)','Examines an iterative median-based impulse-noise method.','Robust local estimates can suppress isolated outliers.','Indirect evidence: not a validation of median filtering for ordinary MRI noise.'),
+(P+'18267412/','Wavelet-based Rician noise removal for magnetic resonance imaging (1999)','Studies adaptive wavelet filtering for Rician MRI noise.','Noise-specific wavelet shrinkage is a plausible alternative to median filtering.','Does not prove median filtering always fails.'),
+(P+'10204890/','Wavelet packet denoising of magnetic resonance images: importance of Rician noise at low SNR (1999)','Counterevidence/context: evaluates noise and edge blurring in MRI denoising.','Edge preservation must be assessed rather than assuming smoothing is beneficial.','Does not support unconditional aggressive smoothing.')],
+'smartwatch':[
+(S+'S240595951630162X','Gyroscope vs. accelerometer measurements of motion from wrist PPG during physical exercise','Discusses motion references and adaptive cancellation in exercise PPG.','Synchronized movement measurements can help estimate interference.','Reference motion may not capture every optical artifact.'),
+('https://doi.org/10.1016/j.bspc.2021.102421','Modeling of artifacts in the wrist photoplethysmogram: Application to the detection of life-threatening arrhythmias','Studies wrist PPG artifacts and adaptive filtering.','Motion-associated components can be modeled and attenuated.','Not direct validation of the proposed exercise heart-rate algorithm.'),
+(M+'1424-8220/22/15/5831','Wrist Photoplethysmography Signal Quality Assessment for Reliable Heart Rate Estimate and Morphological Analysis (2022)','Evaluates classification of wrist PPG pulses by quality.','Rejecting unreliable windows can improve measurement reliability.','Report retained coverage as well as error.'),
+(C+'PMC6387309/','Motion Artifact Reduction for Wrist-Worn Photoplethysmograph Sensors Based on Different Wavelengths','Conditional context: discusses limitations of motion references and fine-grained movement.','An accelerometer may not represent all optical interference.','Does not directly prove gating outperforms adaptive filtering; compare experimentally.'),
+(C+'PMC4732043/','A Novel Time-Varying Spectral Filtering Algorithm for Reconstruction of Motion Artifact Corrupted Heart Rate Signals During Intense Physical Activities Using a Wearable Photoplethysmogram Sensor','Counterevidence: uses motion-aware spectral processing rather than blindly selecting the strongest peak.','Motion peaks can overlap pulse frequencies.','Does not support the unconditional peak-selection recommendation.')],
+'oximeter':[
+(P+'21330696/','Signal quality measures for pulse oximetry through waveform morphology analysis','Evaluates waveform-based artifact detection.','Morphology can help flag unreliable segments.','Bench thresholds need independent testing.'),
+(C+'PMC7453727/','Signal quality measure for pulsatile physiological signals using morphological features: Applications in reliability measure for pulse oximetry','Studies morphology-based quality features and annotated waveforms.','Quality features can identify corrupted PPG.','Not a guarantee of accurate oxygen saturation.'),
+(M+'1424-8220/18/11/3632','Optical Fibre-Based Pulse Oximetry Sensor with Contact Force Detection (2018)','Studies contact force and optical signal quality.','Mechanical contact is a relevant bench variable.','Indirect support; does not validate this fixture.'),
+(P+'18048902/','Development of a standardized method for motion testing in pulse oximeters','Studies reproducible motion testing.','Controlled motion and a repeatable fixture help isolate interference.','Does not directly establish a stabilization benefit.'),
+(P+'18048903/','The effect of motion on pulse oximetry and its clinical significance','Conditional context: reviews motion interference and mitigation methods.','Gating alone does not remove physical interference.','The proposed combined mitigation still needs simulator testing.'),
+(P+'9172022/','Effects of motion, ambient light, and hypoperfusion on pulse oximeter function (1997)','Counterevidence: compares device performance under controlled interference.','Averaging corrupted readings can retain systematic error.','Does not support averaging without checking a reference.')],
+'rehabilitation':[
+(M+'1424-8220/15/10/27230','Step Detection Robust against the Dynamics of Smartphones (2015)','Studies adaptive magnitude and timing thresholds.','Changing step amplitude motivates adaptive thresholds.','Smartphone placement differs from the ankle.'),
+('https://onlinelibrary.wiley.com/doi/full/10.1155/2016/6850168','Integrated Wearable System for Monitoring Heart Rate and Step during Physical Activity (2016)','Uses adaptive thresholds for varying walking speeds.','Peak amplitude changes with speed.','Validate transfer to rehabilitation gait.'),
+(M+'1424-8220/18/1/297','A Novel Walking Detection and Step Counting Algorithm Using Unconstrained Smartphones (2018)','Discusses temporal constraints on step candidates.','A minimum interval can reject repeated peaks.','Indirect evidence for an ankle-mounted device.'),
+(M+'1424-8220/26/3/876','Validation of Inertial Sensor-Based Step Detection Algorithms for Edge Device Deployment (2026)','Benchmarks peak detection with minimum peak distance and adaptive thresholds.','Minimum peak distance can suppress duplicate detections.','A fixed interval must be tested at different cadences.'),
+(S+'S0957417426027089','An accurate smartphone-based step-counting algorithm based on human walking acceleration variation patterns','Studies adaptive screening under variable walking speeds.','Changing peak amplitude and intervals motivate adaptation.','Turning and ankle placement require separate validation.'),
+(M+'1424-8220/21/13/4260','Evaluating Pedometer Algorithms on Semi-Regular and Unstructured Gaits (2021)','Conditional context: evaluates step detectors on less regular gait.','Periodicity and continuity can complement peak amplitude.','Does not establish that a specific orientation feature is superior.'),
+(C+'PMC9586317/','A Transparent Method for Step Detection using an Acceleration Threshold','Counterevidence/context: derives placement-specific thresholds and evaluates different speeds.','Threshold choice should be validated against annotated steps.','Does not support a universal unvalidated threshold.')]
+}
+def evidence_for(title, answer, index):
+ key=next(k for k in PAPERS if k.lower() in title.lower()) if 'rehabilitation' not in title.lower() else 'rehabilitation'
+ url,paper,relevance,reasoning,limit=PAPERS[key][index]
+ return ('publication',url,paper+' — '+relevance,reasoning,limit)

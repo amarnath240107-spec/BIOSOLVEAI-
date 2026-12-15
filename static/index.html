@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BioSolve AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth-mode">
+  <section id="login" class="login-screen">
+    <div class="login-intro">
+      <div class="intro-top">
+        <div class="brand-wrap">
+          <div class="brand-mark">✳</div>
+          <div>
+            <div class="brand">BioSolve <span>AI</span></div>
+            <div class="brand-sub">Biomedical Intelligence Workspace</div>
+          </div>
+        </div>
+        <div class="intro-badge">Research Studio</div>
+      </div>
+
+      <div class="login-copy">
+        <div class="eyebrow">RESEARCH PLATFORM FOR BIOMEDICAL ENGINEERING</div>
+        <h1>Biomedical intelligence.<br>Beyond individual answers.</h1>
+        <p>Centralize engineering problems, collect peer solutions, generate AI suggestions and analyze semantic agreement through a unified research interface.</p>
+      </div>
+
+      <div class="intro-visuals">
+        <div class="visual-card">
+          <div class="visual-head">Core Capabilities</div>
+          <div class="cap-grid">
+            <div class="cap-item"><strong>Problem Registry</strong><span>Structured challenge submission and categorization</span></div>
+            <div class="cap-item"><strong>Community Insights</strong><span>Peer responses, voting and discussion threads</span></div>
+            <div class="cap-item"><strong>AI Suggestions</strong><span>Model-generated engineering solution drafts</span></div>
+            <div class="cap-item"><strong>Semantic Analysis</strong><span>Embedding-based clustering and similarity visualization</span></div>
+          </div>
+        </div>
+
+        <div class="visual-stats">
+          <div class="stat-card"><span>Discovery</span><strong>Community + AI</strong><small>Collaborative analysis</small></div>
+          <div class="stat-card"><span>Focus</span><strong>NLP + Full Stack</strong><small>Integrated research architecture</small></div>
+          <div class="stat-card"><span>Analysis</span><strong>Confidence</strong><small>Calibrated support estimates</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="card-head">
+          <span class="pill dark">Secure access</span>
+          <div class="mini-muted">Research workspace</div>
+        </div>
+        <h1 id="login-title">Sign in to BioSolve AI</h1>
+        <p id="login-subtitle">Access the biomedical research workspace and continue your project activity.</p>
+
+        <form id="login-form">
+          <div id="display-name-field" hidden><label for="login-name">Display name</label>
+          <input id="login-name" name="name" minlength="2" maxlength="40" autocomplete="name" placeholder="Your name" disabled></div>
+          <label for="login-identifier" id="identifier-label">Email or mobile number</label>
+          <input id="login-identifier" name="identifier" autocomplete="username" maxlength="254" required placeholder="name@example.com or +91…">
+          <div class="mini-muted" id="contact-help">Existing users can also sign in with their username.</div>
+
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+
+          <p id="login-error" role="alert"></p>
+          <button id="login-submit" type="submit">Sign in</button>
+        </form>
+
+        <div class="auth-note">
+          <div><strong>Protected workspace</strong><span>Authentication is required before accessing project modules.</span></div>
+        </div>
+
+        <p class="login-switch"><span id="login-prompt">New to BioSolve AI?</span> <button id="login-toggle" type="button" class="link">Create account</button></p>
+        <small>Research use only · Not for clinical decisions</small>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="brand-wrap compact">
+      <div class="brand-mark">✳</div>
+      <div>
+        <div class="brand">BioSolve <span>AI</span></div>
+        <small>Biomedical Intelligence Workspace</small>
+      </div>
+    </div>
+    <div class="nav-label">WORKSPACE</div><nav>
+      <button data-page="detail" onclick="openFirst()">▣ &nbsp; Case workspace</button>
+      <button data-page="home" onclick="home()">◌ &nbsp; Explore problems</button>
+      <button data-page="ask" onclick="ask()">＋ &nbsp; Post a problem</button>
+      </nav><div class="nav-label">MY ACTIVITY</div><nav>
+      <button data-page="saved" onclick="savedCases()">◇ &nbsp; Saved knowledge</button>
+      <button data-page="roadmap" onclick="roadmap()">◈ &nbsp; Research roadmap</button></nav>
+    <div class="sidebottom"><strong>Biomedical safety standard</strong><p>Community insight is not clinical diagnosis or treatment.</p><small>Biomedical research platform</small></div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="breadcrumb">BioSolve AI <span>/</span> <strong id="section-name">Overview</strong></div>
+      <button id="account" onclick="auth()">Sign in</button>
+    </header>
+    <div class="sample-notice">Sample research cases use fictional profiles, illustrative responses and simulated votes. Live contributions are stored separately.</div><div id="content"></div>
+    <footer>BioSolve AI · Biomedical engineering research platform · Not for clinical decisions</footer>
+  </main>
+
+  <dialog id="modal">
+    <div id="modalbody"></div>
+    <button onclick="modal.close()" class="secondary">Close</button>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
